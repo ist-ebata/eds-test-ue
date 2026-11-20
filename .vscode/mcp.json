@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "aem-mcp": {
+      "type": "sse",
+      "url": "https://mcp.adobeaemcloud.com/adobe/mcp/aem"
+    }
+  }
+}
