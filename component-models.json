@@ -134,8 +134,16 @@
         "label": "Style",
         "options": [
           {
-            "name": "Highlight",
-            "value": "highlight"
+            "name": "Gray background",
+            "value": "neutral"
+          },
+          {
+            "name": "Tinted background",
+            "value": "tinted"
+          },
+          {
+            "name": "Dark background",
+            "value": "dark"
           }
         ]
       }

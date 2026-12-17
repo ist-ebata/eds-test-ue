@@ -11,35 +11,87 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-  --overlay-background-color: lightgrey;
+  /* palette (primitives) */
+  --green-900: #053823;
+  --green-700: #0b5d3b;
+  --green-600: #137a4f;
+  --green-100: #e6f2ec;
+  --gray-900: #1a1f1c;
+  --gray-700: #4a514d;
+  --gray-400: #a3aaa6;
+  --gray-200: #dfe3e1;
+  --gray-50: #f6f7f6;
+  --white: #fff;
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  /* semantic colors */
+  --color-primary: var(--green-700);
+  --color-primary-hover: var(--green-900);
+  --color-primary-subtle: var(--green-100);
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-700);
+  --color-border: var(--gray-200);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--gray-50);
+  --color-surface-inverse: var(--green-900);
+  --color-text-inverse: var(--white);
+  --color-focus-ring: var(--green-700);
 
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  /* fonts: Latin web font + Japanese system fonts */
+  --jp-font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', meiryo, sans-serif;
+  --body-font-family: roboto, roboto-fallback, var(--jp-font-family);
+  --heading-font-family: roboto, roboto-fallback, var(--jp-font-family);
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* font sizes & spacing use rem (1rem = 16px browser default) to respect user font settings */
 
-  /* nav height */
+  /* body sizes (mobile) */
+  --body-font-size-m: 1rem;
+  --body-font-size-s: 0.875rem;
+  --body-font-size-xs: 0.75rem;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 2rem;
+  --heading-font-size-xl: 1.625rem;
+  --heading-font-size-l: 1.375rem;
+  --heading-font-size-m: 1.1875rem;
+  --heading-font-size-s: 1.0625rem;
+  --heading-font-size-xs: 1rem;
+
+  /* spacing scale */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-xxl: 4rem;
+
+  /* shape & elevation */
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 8px;
+  --shadow-s: 0 1px 3px rgb(0 0 0 / 10%);
+  --shadow-m: 0 4px 16px rgb(0 0 0 / 10%);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* layout */
+  --content-max-width: 1200px;
   --nav-height: 64px;
   --header-height: var(--nav-height);
+}
+
+/*
+ * legacy aliases used by boilerplate blocks.
+ * Also declared on themed sections so they follow the re-mapped semantic tokens.
+ */
+:root,
+main .section.dark {
+  --background-color: var(--color-surface);
+  --light-color: var(--color-surface-alt);
+  --dark-color: var(--color-text-muted);
+  --text-color: var(--color-text);
+  --link-color: var(--color-primary);
+  --link-hover-color: var(--color-primary-hover);
+  --overlay-background-color: var(--gray-200);
 }
 
 /* fallback fonts */
@@ -57,29 +109,30 @@
 
 @media (width >= 900px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
+    /* body sizes (desktop) */
+    --body-font-size-m: 1.0625rem;
+    --body-font-size-s: 0.9375rem;
+    --body-font-size-xs: 0.8125rem;
 
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 3rem;
+    --heading-font-size-xl: 2.25rem;
+    --heading-font-size-l: 1.75rem;
+    --heading-font-size-m: 1.375rem;
+    --heading-font-size-s: 1.1875rem;
+    --heading-font-size-xs: 1.0625rem;
+    --nav-height: 80px;
   }
 }
 
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
+  background-color: var(--color-surface);
+  color: var(--color-text);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: 1.8;
 }
 
 body.appear {
@@ -109,8 +162,8 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.4;
   scroll-margin: 40px;
 }
 
@@ -139,7 +192,7 @@ pre {
 pre {
   padding: 16px;
   border-radius: 8px;
-  background-color: var(--light-color);
+  background-color: var(--color-surface-alt);
   overflow-x: auto;
   white-space: pre;
 }
@@ -155,16 +208,23 @@ button {
   font: inherit;
 }
 
-/* links */
+/* keyboard focus indicator (WCAG 2.2: 2.4.7 / 1.4.11) */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* links: underlined by default so they are not distinguished by color alone (WCAG 1.4.1) */
 a:any-link {
-  color: var(--link-color);
-  text-decoration: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   overflow-wrap: break-word;
 }
 
 a:hover {
-  color: var(--link-hover-color);
-  text-decoration: underline;
+  color: var(--color-primary-hover);
+  text-decoration-thickness: 2px;
 }
 
 /* buttons */
@@ -201,18 +261,18 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -221,25 +281,25 @@ a.button.primary[aria-disabled="true"]:focus-visible,
 button.button.primary:disabled,
 button.button.primary:disabled:hover,
 button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
 }
 
 a.button.secondary,
 button.button.secondary {
-  border-color: var(--text-color);
+  border-color: var(--color-primary);
   background-color: transparent;
-  color: var(--text-color);
+  color: var(--color-primary);
 }
 
 a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary-hover);
 }
 
 a.button.secondary[aria-disabled="true"],
@@ -248,25 +308,25 @@ a.button.secondary[aria-disabled="true"]:focus-visible,
 button.button.secondary:disabled,
 button.button.secondary:disabled:hover,
 button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
 }
 
-/* high-impact call-to-action */
+/* high-impact call-to-action (not selectable in UE; currently same look as primary) */
 a.button.accent,
 button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
 }
 
 a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
 }
 
 a.button.accent[aria-disabled="true"],
@@ -275,9 +335,9 @@ a.button.accent[aria-disabled="true"]:focus-visible,
 button.button.accent:disabled,
 button.button.accent:disabled:hover,
 button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
 }
 
 main img {
@@ -303,7 +363,7 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: var(--content-max-width);
   margin: auto;
   padding: 0 24px;
 }
@@ -318,10 +378,41 @@ main > .section:first-of-type {
   }
 }
 
-/* section metadata */
+/* section styles (see docs/design-guidelines.md) */
+main .section.neutral,
+main .section.tinted,
+main .section.dark,
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
   margin: 0;
-  padding: 40px 0;
+  padding: var(--space-xl) 0;
+  background-color: var(--color-surface);
+}
+
+/* `light` / `highlight` are kept for content authored before `neutral` existed */
+main .section.neutral,
+main .section.light,
+main .section.highlight {
+  background-color: var(--color-surface-alt);
+}
+
+main .section.tinted {
+  background-color: var(--color-primary-subtle);
+}
+
+/* dark: re-map semantic tokens so text, links, buttons and blocks adapt */
+main .section.dark {
+  --color-primary: var(--white);
+  --color-primary-hover: var(--green-100);
+  --color-primary-subtle: var(--green-700);
+  --color-text: var(--white);
+  --color-text-muted: var(--gray-200);
+  --color-border: var(--green-700);
+  --color-surface: var(--green-900);
+  --color-surface-alt: var(--green-700);
+  --color-surface-inverse: var(--white);
+  --color-text-inverse: var(--green-900);
+  --color-focus-ring: var(--white);
+
+  color: var(--color-text);
 }

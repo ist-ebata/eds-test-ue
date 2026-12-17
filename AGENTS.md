@@ -53,6 +53,8 @@ The repository provides the basic structure, blocks, and configuration needed to
 
 ## Code Style Guidelines
 
+When creating or styling blocks, variants, and sections, follow the design rules in [docs/design-guidelines.md](docs/design-guidelines.md).
+
 ### JavaScript
 - Use ES6+ features (arrow functions, destructuring, etc.)
 - Follow Airbnb ESLint rules (already configured)

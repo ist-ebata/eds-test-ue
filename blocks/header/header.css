@@ -54,8 +54,14 @@ header nav p {
   line-height: 1;
 }
 
+/* navigation links are identifiable by context, so no underline until hover */
 header nav a:any-link {
   color: currentcolor;
+  text-decoration: none;
+}
+
+header nav a:hover {
+  text-decoration: underline;
 }
 
 /* hamburger */
