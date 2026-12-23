@@ -201,6 +201,11 @@ header nav .nav-sections ul > li > ul {
   padding-left: var(--space-m);
 }
 
+/* items with a submenu are delivered as paragraphs, keep the same line height as the others */
+header nav .nav-sections p {
+  line-height: inherit;
+}
+
 header nav .nav-sections a {
   display: inline-block;
   padding: var(--space-s) 0;
