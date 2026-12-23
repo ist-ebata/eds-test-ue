@@ -2,7 +2,7 @@ import {
   createOptimizedPicture,
   decorateIcons,
 } from '../../scripts/aem.js';
-import { fetchPlaceholders } from '../../scripts/placeholders.js';
+import { getLabel } from '../../scripts/i18n.js';
 
 const searchParams = new URLSearchParams(window.location.search);
 
@@ -143,7 +143,7 @@ async function renderResults(block, config, filteredData, searchTerms) {
   } else {
     const noResultsMessage = document.createElement('li');
     searchResults.classList.add('no-results');
-    noResultsMessage.textContent = config.placeholders.searchNoResults || 'No results found.';
+    noResultsMessage.textContent = getLabel('searchNoResults');
     searchResults.append(noResultsMessage);
   }
 }
@@ -220,7 +220,7 @@ function searchInput(block, config) {
   input.setAttribute('type', 'search');
   input.className = 'search-input';
 
-  const searchPlaceholder = config.placeholders.searchPlaceholder || 'Search...';
+  const searchPlaceholder = getLabel('searchPlaceholder');
   input.placeholder = searchPlaceholder;
   input.setAttribute('aria-label', searchPlaceholder);
 
@@ -250,12 +250,11 @@ function searchBox(block, config) {
   return box;
 }
 
-export default async function decorate(block) {
-  const placeholders = await fetchPlaceholders();
+export default function decorate(block) {
   const source = block.querySelector('a[href]')?.href || `${window.hlx.codeBasePath}/query-index.json`;
   block.innerHTML = '';
   block.append(
-    searchBox(block, { source, placeholders }),
+    searchBox(block, { source }),
     searchResultsContainer(block),
   );
 

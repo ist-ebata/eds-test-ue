@@ -28,36 +28,36 @@
 | 採用情報・プライバシーポリシー | 2 |
 | **合計** | **20** |
 
-まず日本語サイトを `/ja/` に作る。英語サイト `/en/` は日本語の完成後に検討する（[多言語対応の前提](#多言語対応の前提)）。
+まず日本語サイトを `/demo/ja` に作る。英語サイト `/demo/en` は日本語の完成後に検討する（[多言語対応の前提](#多言語対応の前提)）。
 
 ```
-/ja/                                トップ
-├── /ja/about                       会社情報
-├── /ja/solutions                   事業内容（概要）
-│   ├── /ja/solutions/green-infrastructure   グリーンインフラ
-│   └── /ja/solutions/clean-energy           クリーンエネルギー
-├── /ja/projects                    導入事例
-│   └── /ja/projects/{slug}         事例詳細 ×4
-├── /ja/sustainability              サステナビリティ
-├── /ja/news                        ニュース一覧
-│   └── /ja/news/{yyyy-mm-dd-slug}  ニュース記事 ×5
-├── /ja/careers                     採用情報
-├── /ja/contact                     お問い合わせ
-└── /ja/privacy                     プライバシーポリシー
+/demo/ja                                トップ
+├── /demo/ja/about                       会社情報
+├── /demo/ja/solutions                   事業内容（概要）
+│   ├── /demo/ja/solutions/green-infrastructure   グリーンインフラ
+│   └── /demo/ja/solutions/clean-energy           クリーンエネルギー
+├── /demo/ja/projects                    導入事例
+│   └── /demo/ja/projects/{slug}         事例詳細 ×4
+├── /demo/ja/sustainability              サステナビリティ
+├── /demo/ja/news                        ニュース一覧
+│   └── /demo/ja/news/{yyyy-mm-dd-slug}  ニュース記事 ×5
+├── /demo/ja/careers                     採用情報
+├── /demo/ja/contact                     お問い合わせ
+└── /demo/ja/privacy                     プライバシーポリシー
 ```
 
-> 以降の章では、言語フォルダを省略して `/about` のように書く。実際の URL は `/ja/about`。
+> 以降の章では、言語フォルダを省略して `/about` のように書く。実際の URL は `/demo/ja/about`。
 
 ### ページ以外のドキュメント
 
-言語ごとに用意する（日本語は `/ja/` の下）。
+言語ごとに用意する（日本語は `/demo/ja/` の下）。
 
 | パス | 用途 |
 |---|---|
-| `/ja/nav` | ヘッダーナビゲーション（header ブロックが読み込む） |
-| `/ja/footer` | フッター（footer ブロックが読み込む） |
-| `/ja/fragments/contact-cta` | 各ページ下部の共通 CTA。fragment ブロックで再利用 |
-| `/ja/modals/brand-movie` | ブランドムービー。modal ブロックで開く |
+| `/demo/ja/nav` | ヘッダーナビゲーション（header ブロックが読み込む） |
+| `/demo/ja/footer` | フッター（footer ブロックが読み込む） |
+| `/demo/ja/fragments/contact-cta` | 各ページ下部の共通 CTA。fragment ブロックで再利用 |
+| `/demo/ja/modals/brand-movie` | ブランドムービー。modal ブロックで開く |
 
 ### グローバルナビゲーション
 
@@ -83,33 +83,36 @@
 - 言語ルートのページ（`ja` / `en`）そのものをその言語のトップページにする。`ja` の下に `home` などのページは作らない。
 - ページは必ず `ja` の下に作る。サイトルート直下にページを作らない（ランゲージコピーの対象外になるため）。
 
-#### URL（パスマッピング）
+#### URL
 
 | AEM のパス | 公開 URL |
 |---|---|
-| `/content/eds-test-ue/demo/ja` | `/ja/` |
-| `/content/eds-test-ue/demo/ja/about` | `/ja/about` |
-| `/content/eds-test-ue/demo/en` | `/en/`（後で） |
-| `/content/eds-test-ue/demo` | `/` → `/ja/` へ転送（方法は後で決める） |
+| `/content/eds-test-ue/demo/ja` | `/demo/ja` |
+| `/content/eds-test-ue/demo/ja/about` | `/demo/ja/about` |
+| `/content/eds-test-ue/demo/en` | `/demo/en`（後で） |
 
-- サイトルートが `/content/eds-test-ue/demo` なので、パスマッピングの設定が必要。言語ルートを `/ja/`（＝ `/ja/index`）で公開するには、文書を `/{フォルダ}/` にマッピングする書き方を使う（[Path mapping](https://www.aem.live/developer/authoring-path-mapping)）。例:
-  ```json
-  "mappings": [
-    "/content/eds-test-ue/demo/:/",
-    "/content/eds-test-ue/demo/ja:/ja/"
-  ]
-  ```
-  設定後、`/ja/` と `/ja/about` の両方が意図どおりに公開されるか確認する。
+- **パスマッピングの設定は不要**。設定がない場合、AEM は EDS のクラウド設定を割り当てたパス（`/content/eds-test-ue`）以下をそのまま `/` に公開する（[Path mapping](https://www.aem.live/developer/authoring-path-mapping)）。`/content/eds-test-ue/demo/test-page` が `/demo/test-page` に公開されることを確認済み。
+- トップの URL は末尾スラッシュなしの `/demo/ja`。`/demo/ja/` ではない。
+- 後から `/ja/` のような短い URL に変える場合は、Configuration Service でのマッピング設定、全ページの再公開、旧 URL からの転送が必要。
+
+#### ヘッダー・フッターの指定（metadata シート）
+
+ページごとの読み込み先は、サイトルート直下のシート `/content/eds-test-ue/metadata`（公開先 `/metadata.json`、[Bulk Metadata](https://www.aem.live/docs/bulk-metadata)）の `nav`・`footer` 列で指定する。
+
+- 上から順に評価され、**下の行が優先**される。広い範囲の行（`/demo/**`）を上に置く。
+- `/demo/ja/**` は `/demo/ja` 自体には一致しない。トップページ用に `/demo/ja` の行も必要（`en` も同じ）。
+- シートに指定がないページは、URL の言語フォルダから `nav`・`footer` を探す（[scripts/i18n.js](../scripts/i18n.js)）。
+- シートを変えたら、プレビュー・公開の操作をするまでサイトには反映されない。
 
 #### コードで守ること
 
-- **言語の判定は共通関数にまとめる**: パスの中の言語の階層（`ja` / `en`）から言語を返す関数を `scripts/` に作り、次の箇所で使う。見つからない場合は `ja`。
-  - `<html lang>`（今は [scripts.js](../scripts/scripts.js) で `'en'` 固定 → この関数の値にする）
-  - ヘッダー・フッターの読み込み先（今は `/nav`・`/footer` 固定 → `/{言語}/nav`・`/{言語}/footer`）
+- **言語の判定は共通関数にまとめる**: パスの中の言語の階層（`ja` / `en`）から言語と言語ルートを返す関数を [scripts/i18n.js](../scripts/i18n.js) にまとめ、次の箇所で使う。見つからない場合は `ja`。
+  - `<html lang>`（[scripts.js](../scripts/scripts.js) で設定）
+  - metadata シートに指定がないときのヘッダー・フッターの読み込み先（言語ルートの下の `nav`・`footer`。例: `/demo/ja/nav`）
   - Universal Editor での編集中は URL が `/content/eds-test-ue/demo/ja/...` になるため、1 階層目だけで判定しない。
 - **言語はページのメタデータで持たない**: ランゲージコピーでプロパティもコピーされ、英語ページに `ja` が残りやすいため。
-- **ブロックの JS に UI 文言を直書きしない**: aria-label（「メニューを開く」「次へ」など）や日付の書式は 1 か所にまとめ、言語ごとに切り替えられるようにする。
-- **リンクは言語フォルダ込みで張る**: 作者がリンクを張るときは Universal Editor のパス選択を使う（`/ja/...` になる）。コードで固定のパスを組み立てない。
+- **ブロックの JS に UI 文言を直書きしない**: aria-label（「メニューを開く」「次へ」など）や日付の書式は [scripts/i18n.js](../scripts/i18n.js) にまとめ、`getLabel()` で言語ごとに切り替える。
+- **リンクは言語フォルダ込みで張る**: 作者がリンクを張るときは Universal Editor のパス選択を使う（`/demo/ja/...` になる）。コードで固定のパスを組み立てない。
 - **英語の長い文言でも崩れないレイアウト**: ボタン・ナビ・カードの幅を文字数に依存させない。
 
 ## 3. ページ別構成
@@ -302,7 +305,7 @@
 | **embed** | なし | YouTube 等の埋め込み | サステナビリティ | 既存 |
 | **fragment** | なし | 共通 CTA の再利用 | 全ページ下部 | 既存 |
 | **modal** | なし | ブランドムービー | トップ | 既存 |
-| **header / footer** | なし | `/{言語}/nav`・`/{言語}/footer` を読み込む（要改修） | 全ページ | 既存（調整） |
+| **header / footer** | なし | metadata シートで指定した `nav`・`footer` を読み込む。nav のロゴ画像には言語トップへのリンクが自動で付く | 全ページ | 既存（調整） |
 
 状態: **新規** = バリアントを新たに実装 / **要改修** = 既存実装の大きな作り直し / **既存（調整）** = トークン適用など見た目の調整のみ / **既存** = そのまま使う
 
@@ -320,10 +323,10 @@
 
 ## 5. 進め方（案）
 
-1. **共通**: 言語判定の共通関数と `<html lang>`、header / footer（言語ごとの読み込み先）、`/ja/nav` / `/ja/footer` / `/ja/fragments/contact-cta` を整える
+1. **共通**: 言語判定の共通関数と `<html lang>`、header / footer（言語ごとの読み込み先）、`/demo/ja/nav` / `/demo/ja/footer` / `/demo/ja/fragments/contact-cta` を整える
 2. **ブロック**: hero（default・compact・split）→ cards（feature・news）→ columns（stats・steps）→ carousel（gallery）→ quote（featured）の順にバリアントを実装
 3. **ページ**: トップ → 事業内容 2 ページ → 会社情報 → 残りのメインページ → 事例詳細・ニュース記事（1 ページ目で形を固めてから残りを複製）→ 採用情報・プライバシーポリシー
-4. 各ブロックの確認用に `drafts/` へ静的 HTML を用意し、`--html-folder drafts` で表示確認する
+4. 各ブロックの確認用に `drafts/` へ静的 HTML を用意し、`--html-folder drafts` で表示確認する（例: `drafts/demo/ja.plain.html` → `http://localhost:3000/drafts/demo/ja`）
 5. AEM 上のページ作成（`/content/eds-test-ue/demo/ja/...`）は MCP サーバー経由で行う
 
 ## 6. 今後の追加候補（今回はスコープ外）
@@ -333,7 +336,7 @@
 - アイコン表記（`:leaf:` → `icons/leaf.svg`）を cards (feature) のアイコンに使う
 - サイトマップ（`helix-sitemap.yaml` は設定済み。上記インデックスから `/sitemap.xml` を自動生成）をデモで見せる
 - HubSpot フォーム表示ブロック（新規）によるお問い合わせフォーム（全体の完成後に着手予定）
-- 英語版 `/en/`（日本語の完成後に検討）
+- 英語版 `/demo/en`（日本語の完成後に検討）
   - 英語にするページの範囲、ランゲージコピーと翻訳の手順（機械翻訳の接続など）
   - 言語切り替えの UI、英語用のフォント・行間（`:lang(en)`）、`hreflang`
-  - `/` から `/ja/` への転送方法
+  - `/` や `/demo` から `/demo/ja` への転送の要否と方法

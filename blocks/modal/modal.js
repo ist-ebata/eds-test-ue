@@ -2,6 +2,7 @@ import { loadFragment } from '../fragment/fragment.js';
 import {
   buildBlock, decorateBlock, loadBlock, loadCSS,
 } from '../../scripts/aem.js';
+import { getLabel } from '../../scripts/i18n.js';
 
 /*
   This is not a traditional block, so there is no decorate function.
@@ -19,7 +20,7 @@ export async function createModal(contentNodes) {
 
   const closeButton = document.createElement('button');
   closeButton.classList.add('close-button');
-  closeButton.setAttribute('aria-label', 'Close');
+  closeButton.setAttribute('aria-label', getLabel('close'));
   closeButton.type = 'button';
   closeButton.innerHTML = '<span class="icon icon-close"></span>';
   closeButton.addEventListener('click', () => dialog.close());
