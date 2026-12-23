@@ -55,6 +55,8 @@ The repository provides the basic structure, blocks, and configuration needed to
 
 When creating or styling blocks, variants, and sections, follow the design rules in [docs/design-guidelines.md](docs/design-guidelines.md).
 
+The page structure, block variants, multilingual rules and implementation order for the demo site are defined in [docs/site-plan.md](docs/site-plan.md). Check it before adding pages, blocks or variants, and update it when a decision changes.
+
 ### JavaScript
 - Use ES6+ features (arrow functions, destructuring, etc.)
 - Follow Airbnb ESLint rules (already configured)
